@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!p) return { title: "Page not found · Drop a Note" };
   const title = `Drop a note for ${p.display_name} ✦`;
   const description = `Leave ${p.display_name} a note before the year ends. Only they get to read it.`;
-  return { title, description, openGraph: { title, description } };
+  return { title, description, openGraph: { title, description }, twitter: { card: "summary_large_image", title, description } };
 }
 
 /** Someone's public page. Only safe fields reach the browser. */

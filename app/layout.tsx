@@ -8,13 +8,17 @@ const display = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-displa
 const hand = Shantell_Sans({ subsets: ["latin"], variable: "--font-hand", display: "swap" });
 
 
+const DESCRIPTION = "Get your own link. Friends drop you a sticky note, and only you get to read them.";
+
+// Share images need a full address. Netlify sets URL to the live site's address.
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || process.env.URL || "http://localhost:3000";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE),
   title: `${PRODUCT} ✦ Notes from your people`,
-  description: "Get your own link. Friends drop you a sticky note, then find out how well they really know you.",
-  openGraph: {
-    title: `${PRODUCT} ✦`,
-    description: "Get your own link. Friends drop you a sticky note, then find out how well they really know you.",
-  },
+  description: DESCRIPTION,
+  openGraph: { title: `${PRODUCT} ✦`, description: DESCRIPTION, siteName: PRODUCT, type: "website" },
+  twitter: { card: "summary_large_image", title: `${PRODUCT} ✦`, description: DESCRIPTION },
 };
 
 export const viewport: Viewport = { themeColor: "#0B0A09", viewportFit: "cover" };

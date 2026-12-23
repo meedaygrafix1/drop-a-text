@@ -9,7 +9,7 @@ export type Owner = { handle: string; name: string };
 export const HANDLE_RE = /^[a-z0-9][a-z0-9_-]{2,23}$/;
 const RESERVED = new Set([
   "api", "auth", "login", "signin", "signup", "logout", "inbox", "onboarding", "settings", "account",
-  "admin", "about", "help", "terms", "privacy", "home", "app", "new", "edit", "notes", "u", "me",
+  "admin", "opengraph-image", "twitter-image", "about", "help", "terms", "privacy", "home", "app", "new", "edit", "notes", "u", "me",
   "drop", "dropanote", "support", "static", "public", "_next", "favicon",
 ]);
 export function handleProblem(h: string): string | null {
