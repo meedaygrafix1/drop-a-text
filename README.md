@@ -38,3 +38,4 @@ Import the repo, add the same three env vars, deploy. Then update the Supabase S
 - `/inbox` is private: every note, newest first. `/settings` edits your page.
 - Row Level Security means each person can only read, update or delete their own notes and profile. New notes are inserted by the server with the service role key.
 # drop-a-text
+# drop-a-text
