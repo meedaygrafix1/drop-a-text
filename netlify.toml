@@ -1,0 +1,7 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# The Supabase project URL and anon/publishable key are public by design, and
+# Next.js inlines NEXT_PUBLIC_ variables into the build output. Skip only these
+# two: scanning stays on for everything else, including SUPABASE_SERVICE_ROLE_KEY.
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_SUPABASE_ANON_KEY,NEXT_PUBLIC_SUPABASE_URL"
