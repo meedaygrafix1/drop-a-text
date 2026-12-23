@@ -10,7 +10,7 @@ const COPY: Record<Mode, { title: string; sub: string; cta: string }> = {
   signup: { title: "Get your own link.", sub: "Friends drop you notes. You find out who really knows you.", cta: "Create my page" },
   login: { title: "Welcome back.", sub: "Your notes are waiting.", cta: "Sign in" },
   forgot: { title: "Forgot it? No wahala.", sub: "We'll email you a link to set a new password.", cta: "Send reset link" },
-  reset: { title: "Set a new password.", sub: "Make it one you'll remember this time. 😄", cta: "Save password" },
+  reset: { title: "Set a new password.", sub: "Make it one you'll remember this time.", cta: "Save password" },
 };
 
 const ACTIONS = { signup: signUp, login: signIn, forgot: sendReset, reset: setPassword };

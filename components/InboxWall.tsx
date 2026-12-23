@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { MOODS, paperStyle, type MoodId, type Note, type Owner } from "@/lib/config";
 import { Sticker } from "./Sticker";
+import { ShareModal } from "./ShareModal";
 
 function tilt(id: string) {
   let h = 0;
@@ -24,6 +25,17 @@ export function InboxWall({ initial, owner, welcome }: { initial: Note[]; owner:
   const [filter, setFilter] = useState<Filter>("all");
   const [openId, setOpenId] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [sharing, setSharing] = useState(!!welcome);
+
+  // Close the welcome modal for good: drop ?welcome=1 so a refresh doesn't bring it back.
+  const closeShare = useCallback(() => {
+    setSharing(false);
+    window.history.replaceState(null, "", "/inbox");
+  }, []);
+
+  const shareModal = (
+    <AnimatePresence>{sharing && <ShareModal name={OWNER} link={link} onClose={closeShare} />}</AnimatePresence>
+  );
 
   const shown = useMemo(
     () =>
@@ -100,7 +112,7 @@ export function InboxWall({ initial, owner, welcome }: { initial: Note[]; owner:
           <div style={{ display: "flex", justifyContent: "center" }}>
             <Sticker id="holo" size={90} />
           </div>
-          <h2>{welcome ? `You're live, ${OWNER}! 🎉` : "No notes yet, but they're coming."}</h2>
+          <h2>No notes yet, but they&apos;re coming.</h2>
           <p>Share your link in your status, your bio, the group chat. Then watch this wall fill up.</p>
           <div className="share-link">
             <span className="share-url">{link.replace(/^https?:\/\//, "")}</span>
@@ -109,6 +121,7 @@ export function InboxWall({ initial, owner, welcome }: { initial: Note[]; owner:
             </button>
           </div>
         </div>
+        {shareModal}
       </section>
     );
   }
@@ -253,6 +266,7 @@ export function InboxWall({ initial, owner, welcome }: { initial: Note[]; owner:
           </motion.div>
         )}
       </AnimatePresence>
+      {shareModal}
     </section>
   );
 }

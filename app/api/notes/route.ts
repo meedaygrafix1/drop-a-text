@@ -43,7 +43,7 @@ export async function POST(req: Request) {
 
   if (!message) return NextResponse.json({ error: "Your note is empty." }, { status: 400 });
   if (message.length > MAX_MESSAGE) return NextResponse.json({ error: "That note is a bit too long." }, { status: 400 });
-  if (!name) return NextResponse.json({ error: "Sign your note. You're not a ghost 👻" }, { status: 400 });
+  if (!name) return NextResponse.json({ error: "Sign your note so they know who it's from." }, { status: 400 });
 
   const { error } = await adminClient()
     .from("notes")

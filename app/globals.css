@@ -2196,7 +2196,7 @@ a.btn {
 .setup {
   width: min(880px, 100%);
   margin: 0 auto;
-  padding: 48px 20px 140px;
+  padding: 48px 20px 96px;
 }
 
 .setup-head {
@@ -2272,8 +2272,12 @@ a.btn {
 
 .setup-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
+}
+
+.setup-grid .label {
+  min-width: 0;
 }
 
 .setup-grid .field {
@@ -2320,7 +2324,13 @@ a.btn {
   box-shadow: inset 0 0 0 1.5px rgba(255, 122, 102, 0.8);
 }
 
+/* The site address can be long on phones: it shrinks and trims before the handle does. */
 .handle-field .prefix {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 55%;
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: var(--ink-faint);
   font-size: 16px;
   font-weight: 500;
@@ -2471,13 +2481,11 @@ select.field option {
   color: var(--ink);
 }
 
+/* Sits right under the form, not pinned to the screen, so nothing floating can cover the button. */
 .setup-bar {
-  position: fixed;
-  left: 50%;
-  bottom: 20px;
-  z-index: 30;
-  transform: translateX(-50%);
-  width: min(840px, calc(100% - 24px));
+  position: relative;
+  width: 100%;
+  margin-top: 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2780,7 +2788,7 @@ select.field option {
   .how-grid,
   .bank,
   .setup-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .setup-block {
     padding: 22px 18px;
@@ -2795,15 +2803,19 @@ select.field option {
     gap: 10px;
   }
   .setup-bar {
-    border-radius: 14px;
-    padding: 8px 8px 8px 14px;
-    bottom: calc(12px + env(safe-area-inset-bottom));
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+  .setup-bar .setup-hint {
+    text-align: center;
   }
   .setup-bar .btn-lg {
-    --btn-r: 9px;
-    height: 42px;
-    padding: 0 16px;
-    font-size: 14.5px;
+    width: 100%;
   }
   .own-cta {
     flex-wrap: wrap;
@@ -3052,4 +3064,132 @@ select.field option {
     width: 100%;
     justify-content: space-between;
   }
+}
+
+/* ───────────────────────── Share modal ───────────────────────── */
+.share-overlay {
+  z-index: 60;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  padding: 16px;
+}
+
+.share-modal {
+  position: relative;
+  width: min(440px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 32px 24px 24px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #1c1916, #141210);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 40px 80px -24px rgba(0, 0, 0, 0.9);
+}
+
+.share-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-faint);
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.share-close:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink);
+}
+
+.share-stickers {
+  display: flex;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.share-stickers > :first-child {
+  transform: rotate(-10deg);
+}
+
+.share-stickers > :last-child {
+  margin-left: -10px;
+  transform: rotate(12deg);
+}
+
+.share-modal h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.share-modal p {
+  margin: 8px 0 22px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.share-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 5px 5px 5px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.share-box .share-url {
+  flex: 1;
+  display: flex;
+  min-width: 0;
+  text-align: left;
+  font-size: 14.5px;
+}
+
+.share-host {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-faint);
+  font-weight: 500;
+}
+
+.share-url strong {
+  flex: none;
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.share-actions {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.share-actions .btn {
+  flex: 1;
+}
+
+.mock-dot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.mock-dot.on {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(255, 90, 54, 0.18);
 }

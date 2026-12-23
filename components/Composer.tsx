@@ -155,7 +155,7 @@ export function Composer({ ownerName, initial, onDone }: { ownerName: string; in
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 6 }}
                   >
-                    You&apos;re not a ghost 👻 Sign it with your full chest.
+                    Sign it with your full chest so they know it&apos;s you.
                   </motion.span>
                 )}
               </AnimatePresence>

@@ -25,7 +25,7 @@ export function Sent({ owner, onAgain }: { owner: Owner; onAgain: () => void }) 
 
   async function share() {
     const url = `${window.location.origin}/${owner.handle}`;
-    const data = { title: document.title, text: `Leave ${OWNER} a note before the year ends 💌`, url };
+    const data = { title: document.title, text: `Leave ${OWNER} a note before the year ends.`, url };
     if (navigator.share) {
       try {
         await navigator.share(data);

@@ -47,7 +47,7 @@ export function PageSetup({ initial }: { initial: Initial }) {
   const hint = useMemo(() => {
     if (!name.trim()) return "Add your name to start.";
     if (check.state !== "ok") return "Pick a link that's free.";
-    return editing ? "Looking good." : "You're all set. 🎉";
+    return editing ? "Looking good." : "You're all set.";
   }, [name, check.state, editing]);
 
   async function save() {

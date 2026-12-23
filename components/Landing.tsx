@@ -104,12 +104,12 @@ export function Landing({ signedIn }: { signedIn: boolean }) {
             <div className="how-visual">
               <div className="mock-podium">
                 {[
-                  ["💌", "Ada", "NEW"],
-                  ["💌", "Bayo", "NEW"],
-                  ["✉️", "Kemi", "Read"],
-                ].map(([m, n, sc]) => (
+                  ["Ada", "NEW"],
+                  ["Bayo", "NEW"],
+                  ["Kemi", "Read"],
+                ].map(([n, sc]) => (
                   <div key={n} className="podium-item">
-                    <span className="medal">{m}</span>
+                    <span className={`mock-dot ${sc === "NEW" ? "on" : ""}`} aria-hidden="true" />
                     <span className="podium-name">{n}</span>
                     <span className="podium-score">{sc}</span>
                   </div>
