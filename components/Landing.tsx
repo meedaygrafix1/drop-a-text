@@ -73,6 +73,10 @@ export function Landing({ signedIn }: { signedIn: boolean }) {
                 <span className="muted">dropanote/</span>tobi
                 <span className="mock-ok">✓</span>
               </div>
+              <div className="mock-chips">
+                <span className="chip" aria-pressed="true">Copy link</span>
+                <span className="chip">Share to status</span>
+              </div>
             </div>
             <h3>Claim your link</h3>
             <p>Pick your name and a short link. That&apos;s your page.</p>

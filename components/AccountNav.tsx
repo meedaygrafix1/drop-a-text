@@ -5,7 +5,7 @@ import { Nav } from "./Nav";
 /** Nav for signed-in pages: inbox, own page, settings, sign out. */
 export function AccountNav({ handle, current }: { handle?: string; current?: "inbox" | "settings" }) {
   return (
-    <Nav>
+    <Nav compact={!!handle}>
       {handle && (
         <>
           <Link href="/inbox" className={`nav-link ${current === "inbox" ? "active" : ""}`}>
@@ -15,7 +15,8 @@ export function AccountNav({ handle, current }: { handle?: string; current?: "in
             Edit page
           </Link>
           <Link href={`/${handle}`} className="btn btn-sm btn-ghost">
-            View my page ↗
+            <span className="wide-only">View my page</span>
+            <span className="narrow-only">My page</span> ↗
           </Link>
         </>
       )}

@@ -9,7 +9,7 @@ export function Brand({ label = PRODUCT }: { label?: string }) {
           <path d="M4 7l8 6 8-6" stroke="#FF5A36" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </span>
-      {label}
+      <span className="brand-text">{label}</span>
     </span>
   );
 }
