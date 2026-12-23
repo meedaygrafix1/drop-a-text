@@ -25,7 +25,7 @@ export default async function AdminPage() {
     { label: "Pages live", value: users.filter((u) => u.handle).length, sub: `${users.filter((u) => !u.handle).length} not set up` },
     { label: "Notes received", value: users.reduce((n, u) => n + u.notes, 0), sub: `${users.reduce((n, u) => n + u.unread, 0)} unread` },
     { label: "Active this week", value: users.filter((u) => recent(u.lastSeen)).length, sub: "signed in" },
-    { label: "Unconfirmed", value: users.filter((u) => !u.confirmed).length, sub: "email not verified" },
+    { label: "Notes this week", value: users.reduce((n, u) => n + u.notesWeek, 0), sub: "across all pages" },
   ];
 
   return (

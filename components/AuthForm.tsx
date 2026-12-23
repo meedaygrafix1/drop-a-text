@@ -7,7 +7,7 @@ import { Sticker } from "./Sticker";
 type Mode = "signup" | "login" | "forgot" | "reset";
 
 const COPY: Record<Mode, { title: string; sub: string; cta: string }> = {
-  signup: { title: "Get your own link.", sub: "Friends drop you notes. You find out who really knows you.", cta: "Create my page" },
+  signup: { title: "Get your own link.", sub: "Friends drop you sticky notes. Only you get to read them.", cta: "Create my page" },
   login: { title: "Welcome back.", sub: "Your notes are waiting.", cta: "Sign in" },
   forgot: { title: "Forgot it? No wahala.", sub: "We'll email you a link to set a new password.", cta: "Send reset link" },
   reset: { title: "Set a new password.", sub: "Make it one you'll remember this time.", cta: "Save password" },
@@ -27,8 +27,7 @@ export function AuthForm({ mode, notice }: { mode: Mode; notice?: string }) {
         </div>
         <h1>Check your email.</h1>
         <p>
-          We sent a link to <b>{state.sent}</b>.{" "}
-          {mode === "signup" ? "Click it to confirm your account and set up your page." : "Click it to set a new password."}
+          We sent a link to <b>{state.sent}</b>. Click it to set a new password.
         </p>
         <p className="auth-small">Not there? Check spam, or give it a minute.</p>
       </div>

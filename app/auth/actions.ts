@@ -19,15 +19,11 @@ export async function signUp(_: AuthState, form: FormData): Promise<AuthState> {
   if (password.length < 8) return { error: "Use at least 8 characters for your password." };
 
   const supabase = await userClient();
-  const { data, error } = await supabase.auth.signUp({
-    email,
-    password,
-    options: { emailRedirectTo: `${await origin()}/auth/callback?next=/onboarding` },
-  });
+  // Email confirmation is off in Supabase, so sign-up signs them in straight away.
+  const { data, error } = await supabase.auth.signUp({ email, password });
   if (error) return { error: error.code === "user_already_exists" ? "You already have an account. Sign in instead." : error.message };
-  // If email confirmation is off in Supabase, they're signed in straight away.
-  if (data.session) redirect("/onboarding");
-  return { sent: email };
+  if (!data.session) return { error: "Your account was made, but we couldn't sign you in. Try signing in." };
+  redirect("/onboarding");
 }
 
 export async function signIn(_: AuthState, form: FormData): Promise<AuthState> {
@@ -37,7 +33,6 @@ export async function signIn(_: AuthState, form: FormData): Promise<AuthState> {
     password: String(form.get("password") || ""),
   });
   if (error) {
-    if (error.code === "email_not_confirmed") return { error: "Confirm your email first. Check your inbox for our link." };
     return { error: "Wrong email or password." };
   }
   redirect("/inbox");

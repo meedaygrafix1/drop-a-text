@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { userClient } from "@/lib/supabase/server";
 
-/** Where email links land: confirms the account (or a password reset) and signs them in. */
+/** Where password-reset email links land: signs them in, then sends them on to set a new password. */
 export async function GET(req: Request) {
   const url = new URL(req.url);
   const code = url.searchParams.get("code");

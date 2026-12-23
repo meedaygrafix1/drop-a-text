@@ -16,11 +16,11 @@ export type AdminUser = {
   id: string;
   email: string;
   joined: string;
-  confirmed: boolean;
   lastSeen: string | null;
   name: string | null;
   handle: string | null;
   notes: number;
+  notesWeek: number;
   unread: number;
   lastNote: string | null;
 };
@@ -54,10 +54,12 @@ export async function loadUsers(): Promise<AdminUser[]> {
   }
 
   const byProfile = new Map((profiles ?? []).map((p) => [p.id, p]));
-  const tally = new Map<string, { notes: number; unread: number; lastNote: string | null }>();
+  const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+  const tally = new Map<string, { notes: number; notesWeek: number; unread: number; lastNote: string | null }>();
   for (const n of notes) {
-    const t = tally.get(n.owner_id) ?? { notes: 0, unread: 0, lastNote: n.created_at };
+    const t = tally.get(n.owner_id) ?? { notes: 0, notesWeek: 0, unread: 0, lastNote: n.created_at };
     t.notes++;
+    if (+new Date(n.created_at) > weekAgo) t.notesWeek++;
     if (!n.is_read) t.unread++;
     tally.set(n.owner_id, t);
   }
@@ -70,11 +72,11 @@ export async function loadUsers(): Promise<AdminUser[]> {
         id: a.id,
         email: a.email ?? "",
         joined: a.created_at,
-        confirmed: !!a.email_confirmed_at,
         lastSeen: a.last_sign_in_at ?? null,
         name: p?.display_name ?? null,
         handle: p?.handle ?? null,
         notes: t?.notes ?? 0,
+        notesWeek: t?.notesWeek ?? 0,
         unread: t?.unread ?? 0,
         lastNote: t?.lastNote ?? null,
       };

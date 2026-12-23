@@ -2,14 +2,13 @@
 import { useMemo, useState } from "react";
 import type { AdminUser } from "@/lib/admin";
 
-type Filter = "all" | "live" | "nopage" | "unconfirmed";
+type Filter = "all" | "live" | "nopage";
 type Sort = "joined" | "notes" | "lastSeen";
 
 const FILTERS: { id: Filter; label: string; test: (u: AdminUser) => boolean }[] = [
   { id: "all", label: "Everyone", test: () => true },
   { id: "live", label: "Page live", test: (u) => !!u.handle },
-  { id: "nopage", label: "No page yet", test: (u) => u.confirmed && !u.handle },
-  { id: "unconfirmed", label: "Unconfirmed", test: (u) => !u.confirmed },
+  { id: "nopage", label: "No page yet", test: (u) => !u.handle },
 ];
 
 function ago(iso: string | null) {
@@ -26,7 +25,6 @@ const fullDate = (iso: string | null) =>
   iso ? new Date(iso).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : "";
 
 function Status({ u }: { u: AdminUser }) {
-  if (!u.confirmed) return <span className="admin-pill warn">Unconfirmed</span>;
   if (!u.handle) return <span className="admin-pill">No page</span>;
   return <span className="admin-pill ok">Live</span>;
 }
